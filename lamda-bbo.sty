@@ -64,10 +64,11 @@
 % Expand the row file directly, preserving booktabs and row-color commands.
 \newcommand{\BBOrows}[1]{\@@input #1 }
 
-% Text by default. Use \BBOmarks{...} for authorized artwork or {} to hide.
-% Reserve the same vertical space as a 14 mm emblem.
+% Preserve the original colors. Trim only the outer whitespace of the group mark.
+% Use \BBOmarks{...} to replace these marks or \BBOmarks{} to hide them.
 \newcommand{\BBO@marks}{%
-  \raisebox{2mm}[14mm][0pt]{\BBOsectionfont\Large LAMDA-BBO}}
+  \includegraphics[height=14mm]{assets/nju-emblem.pdf}\hspace{5mm}%
+  \includegraphics[height=13.5mm,trim=29bp 122bp 25bp 105bp,clip]{assets/lamda-bbo.jpg}}
 \newcommand{\BBO@affiliation}{}
 \newcommand{\BBO@contact}{}
 \newcommand{\BBO@resources}{}

@@ -1,5 +1,9 @@
-# Keep local artwork and build products out of the release.
-/assets/
+# Track only the two marks used by the default header.
+/assets/*
+!/assets/nju-emblem.pdf
+!/assets/lamda-bbo.jpg
+
+# Local build products.
 /main.pdf
 *.aux
 *.bbl

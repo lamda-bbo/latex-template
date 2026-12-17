@@ -6,7 +6,7 @@
 
 ## 版式来源
 
-本版沿用本项目 v2 的 `lamda-bbo.sty`、英文样稿、TikZ 绘图和模拟脚本，调整了页眉、署名、PDF 元数据及致谢。样稿署名是占位符，不能据此认定模板作者或权利人。
+本版沿用本项目 v2 的双标识页眉、英文样稿、TikZ 绘图和模拟脚本，调整了署名、PDF 元数据及致谢。样稿署名是占位符，不能据此认定模板作者或权利人。
 
 | 参考资料 | 核实到的出处 | 参考范围 |
 | --- | --- | --- |
@@ -18,9 +18,9 @@
 
 ## 标识与机构名称
 
-- **南京大学校标**　早期样稿的盾形图案由 [NJUVisual](https://github.com/nju-lug/NJUVisual) 的 `\njuemblem{!}{32mm}` 导出。该[宏包](https://ctan.org/pkg/njuvisual) 版权归 Nanjing University Linux User Group（2021–2022），维护者为 Yu Xiong，采用 LPPL 1.3c 或更高版本。宏包许可不能替代校标使用授权。请查阅[南京大学校标说明](https://www.nju.edu.cn/ndgk/ndbs/ndxb.htm)。
-- **LAMDA-BBO 组标**　早期样稿的图片与 [LAMDA-BBO GitHub 组织](https://github.com/lamda-bbo) 的[公开头像](https://avatars.githubusercontent.com/u/114651287?v=4) 一致。未核实设计者及独立的图片再分发许可。
-- **发布范围**　以上两项图形均未随源码或预览发布，也未打包 NJUVisual。默认页眉以普通文字显示项目名。样稿中的机构链接仅指向相关主页。获得许可后可按 [README](README.md) 在本地配置标识。
+- **南京大学校标**　[盾形校标 PDF](assets/nju-emblem.pdf) 由 [NJUVisual](https://github.com/nju-lug/NJUVisual) 的 `\njuemblem{!}{32mm}` 导出。校标属于南京大学的视觉标识，请遵循[南京大学校标使用规范](https://www.nju.edu.cn/ndgk/ndbs/ndxb.htm)。[宏包](https://ctan.org/pkg/njuvisual) 版权归 Nanjing University Linux User Group（2021–2022），维护者为 Yu Xiong，采用 LPPL 1.3c 或更高版本。宏包许可不能替代校标使用授权。编译模板无需安装 NJUVisual。
+- **LAMDA-BBO 组标**　[组标 JPEG](assets/lamda-bbo.jpg) 取自 [LAMDA-BBO GitHub 组织](https://github.com/lamda-bbo) 的[公开头像](https://avatars.githubusercontent.com/u/114651287?v=4)。原图按原色收录，仅在排版时裁去白边。标识的相关权利归原权利人所有，公开展示不代表授予独立再分发许可。
+- **使用范围**　本私有仓库收录上述两份图形，并在样稿及 [PDF 预览](preview.pdf) 首页展示。此次收录不授予额外的复制、修改、再分发或品牌使用许可。另作他用时请按相关机构要求确认授权。更换单位或匿名投稿时，可按 [README](README.md#首页双标识) 隐藏或替换标识，并同步检查机构署名和资源链接。
 
 ## 样稿、图表和文献
 
