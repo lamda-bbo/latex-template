@@ -22,9 +22,15 @@
 - **LAMDA-BBO 组标**　[组标 JPEG](assets/lamda-bbo.jpg) 取自 [LAMDA-BBO GitHub 组织](https://github.com/lamda-bbo) 的[公开头像](https://avatars.githubusercontent.com/u/114651287?v=4)。原图按原色收录，仅在排版时裁去白边。标识的相关权利归原权利人所有，公开展示不代表授予独立再分发许可。
 - **使用范围**　本私有仓库收录上述两份图形，并在样稿及 [PDF 预览](preview.pdf) 首页展示。此次收录不授予额外的复制、修改、再分发或品牌使用许可。另作他用时请按相关机构要求确认授权。更换单位或匿名投稿时，可按 [README](README.md#首页双标识) 隐藏或替换标识，并同步检查机构署名和资源链接。
 
+## 摘要资源图标
+
+GitHub 和 Hugging Face 图标分别使用 [Simple Icons 16.40.0 的 GitHub 路径](https://github.com/simple-icons/simple-icons/blob/16.40.0/icons/github.svg)和 [Hugging Face 路径](https://github.com/simple-icons/simple-icons/blob/16.40.0/icons/huggingface.svg)。`lamda-bbo.sty` 用 TikZ 的 `svg.path` 库按模板强调色绘制这两枚图标，并用圆和椭圆绘制 Project Page 的地球图标。三个 `example.com` 链接均为演示占位符。
+
+Simple Icons 项目采用 [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/16.40.0/LICENSE.md)。其[声明](https://github.com/simple-icons/simple-icons/blob/16.40.0/DISCLAIMER.md)说明，具体图标可能另有权利限制。品牌和商标权归各自权利人所有。请参阅 [GitHub](https://github.com/logos) 和 [Hugging Face](https://huggingface.co/brand) 的品牌说明。
+
 ## 样稿、图表和文献
 
-`figures/overview.tex` 和 `lamda-bbo.sty` 中的资源图标由项目内的 TikZ 路径绘制。`scripts/make_figures.py` 用 Python 标准库生成模拟查询，用 Matplotlib 生成 `figures/success.pdf`、`figures/timing.pdf` 及两份 `*-rows.tex` 数据行。没有使用外部数据集或论文插图。图表只说明排版和随机搜索的简化模型。
+`figures/overview.tex` 中的流程图和搜索轨迹由项目内的 TikZ 路径绘制。`scripts/make_figures.py` 用 Python 标准库生成模拟查询，用 Matplotlib 生成 `figures/success.pdf`、`figures/timing.pdf` 及两份 `*-rows.tex` 数据行。没有使用外部数据集或论文插图。图表只说明排版和随机搜索的简化模型。
 
 `references.bib` 收录两条研究背景文献的书目信息。样稿数值均由示例公式或模拟得到，未转录下列论文的实验结果。
 

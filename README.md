@@ -38,7 +38,11 @@ pdflatex main.tex
 \author{First Author \and Second Author}
 \BBOaffiliation{Your Department, Your University}
 \BBOcontact{\texttt{author@example.org}}
-\BBOresources{\BBOlink{\BBOcode}{https://example.org/}{Project}}
+% Demo links only. Replace these URLs before submission.
+\BBOresources{%
+  \BBOlink{\BBOgithub}{https://example.com/\#github}{GitHub}\quad
+  \BBOlink{\BBOhuggingface}{https://example.com/\#hugging-face}{Hugging Face}\quad
+  \BBOlink{\BBOproject}{https://example.com/\#project-page}{Project Page}}
 \hypersetup{pdftitle={Your Paper Title},pdfauthor={First Author, Second Author}}
 \begin{document}
 \maketitle
@@ -52,10 +56,12 @@ Describe the research question and the main contribution.
 
 ## 修改样稿
 
+**投稿前请替换摘要中的三个演示链接。** GitHub、Hugging Face 和 Project Page 分别指向 `https://example.com/#github`、`https://example.com/#hugging-face` 和 `https://example.com/#project-page`。在 `main.tex` 开头的 `\BBOresources{...}` 中，依次把各项 `\BBOlink` 的第二个参数改为代码仓库、模型或数据集页面、项目主页的实际网址。网址中的 `#` 在 LaTeX 源码里写成 `\#`。删除不需要的条目及多余的 `\quad`，或删除整段 `\BBOresources{...}` 隐藏资源行。
+
 | 要改的内容 | 位置和用法 |
 | --- | --- |
 | 标题与署名 | 在 `main.tex` 中修改 `\title`、`\author`、单位和联系信息，同时更新 `\hypersetup` 中的 PDF 标题、作者、主题和关键词。删除两个 `\clearpage` 可恢复自然分页。 |
-| 资源行 | 单位、联系信息和资源行可分别省略。`\BBOlink{图标}{网址}{显示文字}` 的图标可选 `\BBOcode`、`\BBOgroup`、`\BBOuniversity` 或留空。匿名稿还需检查页眉、链接、致谢与 PDF 元数据。 |
+| 资源行 | `\BBOlink{图标}{网址}{显示文字}` 的图标可选 `\BBOgithub`、`\BBOhuggingface`、`\BBOproject` 或留空。单位、联系信息和资源行可分别省略。匿名稿还需检查页眉、链接、致谢与 PDF 元数据。 |
 | 图表 | `figures/overview.tex` 包含两幅 TikZ 子图。可将任一 `\resizebox` 块改为 `\includegraphics[width=.9\linewidth]{figures/your-file.pdf}`。两张表的 `\BBOrows{...}` 可替换为普通表格行。图表的 `\label` 写在 `\caption` 之后。 |
 | 公式与提示框 | 用 `\Cref{...}` 交叉引用。样式提供 `theorem`、`lemma`、`definition`、`proof` 和 `takeaway` 环境。`\begin{takeaway}[Scope] ... \end{takeaway}` 可自定标题。摘要和提示框保持在同一页，适合短段落。 |
 | 文献 | 在 `references.bib` 中维护条目。`\citet{...}` 将作者写进句子，`\citep{...}` 生成括号式引用。 |
