@@ -1,0 +1,175 @@
+% !TeX program = pdflatex
+% Start here. Keep the style file and replace the example text below.
+\documentclass[10pt,a4paper]{article}
+\usepackage{lamda-bbo}
+
+% --- Front matter -------------------------------------------------------
+\title{How Many Evaluations Does Random Search Need?\\
+       A Black-Box Optimization Example}
+\author{First Author \and Second Author}
+\BBOaffiliation{Example Research Group, Example University}
+\BBOcontact{Correspondence: \texttt{author@example.org}}
+\BBOresources{%
+  \BBOlink{\BBOcode}{https://github.com/lamda-bbo}{LAMDA-BBO}\quad
+  \BBOlink{\BBOgroup}{https://www.lamda.nju.edu.cn/MainPage.ashx}{LAMDA Group}\quad
+  \BBOlink{\BBOuniversity}{https://www.nju.edu.cn/en/}{Nanjing University}}
+\hypersetup{
+  pdftitle={How Many Evaluations Does Random Search Need? A Black-Box Optimization Example},
+  pdfauthor={First Author, Second Author},
+  pdfsubject={LAMDA-BBO manuscript template, illustrative simulation},
+  pdfkeywords={black-box optimization, random search, example manuscript}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How often will a search find an acceptable solution before its budget runs out?
+This example manuscript uses a one-dimensional objective to show how the answer
+depends on the target tolerance. We derive the probability of a hit and compare it
+with 200 simulated runs. All numbers illustrate the template and make no claims
+about performance on real tasks.
+\end{abstract}
+
+% --- Replace the worked example with your paper -------------------------
+\section{Introduction}\label{sec:intro}
+A black-box optimizer learns about a function by querying it.
+In hyperparameter tuning, a single query might require training a model.
+\citet{bergstra2012random} study random search for this task.
+Bayesian optimization uses past observations to guide later queries
+\citep{snoek2012practical}.
+
+For a fixed budget, we can summarize a search with three questions.
+\begin{itemize}
+  \item What is the \textbf{lowest loss} observed so far?
+  \item When does the search first meet a chosen target?
+  \item How often does it miss the target altogether?
+\end{itemize}
+
+\input{figures/overview}
+
+\section{Method}\label{sec:method}
+\subsection{Objective and budget}
+We draw $B$ independent points uniformly from $[0,1]$. The search sees
+only the loss returned by each call. For this example, the evaluator computes
+\begin{equation}\label{eq:best}
+  y_t = f(x_t) = \left|x_t-\tfrac{1}{2}\right|,
+  \qquad b_t = \min_{1\leq i\leq t} y_i ,
+  \qquad t=1,\ldots,B .
+\end{equation}
+The running minimum $b_t$ in \Cref{eq:best} changes only when a query improves
+on every previous one. In \Cref{fig:trace}, the third query returns a higher
+loss than the second, so the line stays flat. \Cref{tab:trace} lists the values
+behind this example.
+
+% These two page breaks are for the three-page sample only.
+\clearpage
+\subsection{Probability of reaching a target}\label{sec:probability}
+\begin{theorem}[Hit probability]\label{thm:hit}
+For $0\leq\varepsilon\leq 1/2$ and any positive integer $B$, the probability
+that random search reaches loss $\varepsilon$ or less within $B$ evaluations is
+\begin{equation}\label{eq:probability}
+  \Pr(b_B \leq \varepsilon) = 1-(1-2\varepsilon)^B .
+\end{equation}
+\end{theorem}
+\begin{proof}
+A query succeeds when it falls in the interval
+$[1/2-\varepsilon,\,1/2+\varepsilon]$, which has length $2\varepsilon$.
+Independence gives a probability of $(1-2\varepsilon)^B$ for $B$ misses.
+Taking the complement gives \Cref{eq:probability}.
+\end{proof}
+
+\section{Illustrative experiments}\label{sec:demo}
+We simulate 200 independent runs of 40 queries each. For each run,
+we replay the same sequence at five tolerances, from $0.005$ to $0.050$.
+This keeps the sampled points fixed as we change the definition of success.
+\Cref{tab:rates} compares the simulation with \Cref{thm:hit} at two budgets.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/success.pdf}
+  \caption{Reaching a target under a fixed budget. (a) Exact hit probability
+    as the budget grows. (b) Simulated hit rates at 40 evaluations, with
+    one standard error on either side of each estimate. (c) First-hit times
+    among successful runs. Boxes span the middle half of the observations,
+    lines mark medians, and whiskers extend to the minimum and maximum.}
+  \label{fig:success}
+\end{figure}
+
+\Cref{fig:success} separates two questions. The bar chart counts every run
+in its denominator. The box plot includes only runs that reach the target.
+To see what happens to the remaining runs, consider the tolerance
+$\varepsilon=0.020$ in \Cref{fig:timing}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/timing.pdf}
+  \caption{When does the first hit occur? (a) The share of runs in each
+    time interval at tolerance $0.020$. (b) Each point shows the first
+    qualifying loss and its evaluation index at the same tolerance.
+    (c) The stacked bars include all 200 runs at each tolerance.
+    The palest segment counts runs still above the target after 40 queries.}
+  \label{fig:timing}
+\end{figure}
+
+% Keep ordinary table and figure environments for flexible float placement.
+\clearpage
+\begin{table}[htbp]
+  \caption{First six evaluations of the simulated run in \Cref{fig:overview}.
+    Values are rounded to three decimals.}
+  \label{tab:trace}
+  \small\centering
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    Evaluation $t$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    \BBOrows{figures/trace-rows.tex}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[htbp]
+  \caption{Hit rates (\%) at two budgets. The shaded row uses the tolerance
+    shown in the first two panels of \Cref{fig:timing}.}
+  \label{tab:rates}
+  \small\centering
+  \begin{tabularx}{\linewidth}{l*{4}{>{\centering\arraybackslash}X}}
+    \toprule
+    \rowcolor{BBOTint}
+    Tolerance & \multicolumn{2}{c}{10 evaluations} &
+                \multicolumn{2}{c}{40 evaluations} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    $\varepsilon$ & Exact & Simulated & Exact & Simulated \\
+    \midrule
+    \BBOrows{figures/success-rows.tex}
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{takeaway}
+At $\varepsilon=0.020$, 39 of 200 runs miss the target. The box plot summarizes the other 161 runs.
+\end{takeaway}
+
+\section{Conclusion}
+Report the budget and tolerance alongside each hit rate. The exact probability
+in \Cref{eq:probability} assumes independent uniform queries and a noiseless
+one-dimensional objective.
+
+\section*{Acknowledgments}
+We used \href{https://matplotlib.org/}{Matplotlib} to draw the statistical
+plots and \href{https://ctan.org/pkg/pgf}{TikZ} to illustrate the search procedure.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Reproducing the example}\label{app:details}
+The script \texttt{scripts/make\_figures.py} generates synthetic data following
+\Cref{sec:method} and produces the statistical plots and both tables.
+No external dataset is required.
+
+\subsection{Simulation protocol}
+\begin{enumerate}
+  \item Initialize Python's \texttt{random.Random} with seed 11079.
+  \item Draw 40 values per run with \texttt{random()}, completing each run before starting the next.
+  \item At each tolerance, record the first qualifying index or mark the run as a miss.
+\end{enumerate}
+\end{document}

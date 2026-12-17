@@ -1,0 +1,46 @@
+% The two panels are plain TikZ. Replace either \resizebox block with
+% \includegraphics[width=.9\linewidth]{...} to use your own artwork.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{.47\linewidth}
+    \centering
+    \resizebox{.90\linewidth}{!}{%
+      \begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+          phase/.style={draw=BBORule,rounded corners=2pt,fill=white,
+            minimum width=44pt,minimum height=19pt,text=BBOHeading},
+          flow/.style={->,>=stealth,draw=BBOAccent,line width=.75pt}]
+        \draw[draw=BBORule,fill=BBOTint,rounded corners=4pt] (0,0) rectangle (193,58);
+        \node[phase] (q) at (33,38)  {Draw $x_t$};
+        \node[phase] (f) at (96.5,38) {Call $f$};
+        \node[phase] (b) at (160,38) {Keep $b_t$};
+        \draw[flow] (q) -- (f);
+        \draw[flow] (f) -- (b);
+        \draw[flow,rounded corners=3pt] (b.south) -- (160,14) -- (33,14) -- (q.south);
+        \node[text=BBOHeading,fill=BBOTint,inner sep=3pt,font=\sffamily\scriptsize]
+          at (96.5,14) {Repeat until $t=B$};
+      \end{tikzpicture}}
+    \caption{One evaluation per query.}\label{fig:loop}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{.47\linewidth}
+    \centering
+    \resizebox{.90\linewidth}{!}{%
+      \begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\scriptsize,text=BBOInk]
+        \draw[draw=BBORule,fill=BBOTint,rounded corners=4pt] (0,0) rectangle (193,58);
+        \begin{scope}[shift={(29,14)},x=29pt,y=72pt]
+          \foreach \y/\lab in {0/0,.25/.25,.5/.50}{
+            \draw[BBOAccent!20] (0,\y) -- (5,\y);
+            \node[left,inner sep=3pt] at (0,\y) {\lab};}
+          \foreach \x/\tick in {0/1,1/2,2/3,3/4,4/5,5/6}
+            \node[below] at (\x,0) {\tick};
+          \draw[BBOAccent,line width=1.25pt]
+            (0,.425) -| (1,.226) -| (3,.094) -| (5,.011);
+          \foreach \x/\y in {0/.425,1/.226,2/.321,3/.094,4/.266,5/.011}
+            \fill[BBOHeading] (\x,\y) circle[radius=1.9pt];
+        \end{scope}
+      \end{tikzpicture}}
+    \caption{Loss over the first six queries.}\label{fig:trace}
+  \end{subfigure}
+  \caption{A random search trace. Each dot shows the loss at one query.
+    The step line records the lowest loss observed so far, including the current query.}
+  \label{fig:overview}
+\end{figure}

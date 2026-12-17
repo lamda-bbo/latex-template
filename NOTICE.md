@@ -1,0 +1,52 @@
+# 来源、版权与许可
+
+核对日期为 2026 年 12 月 17 日。本文记录 [LAMDA-BBO 英文论文模板](https://github.com/lamda-bbo/latex-template) 的来源及分发范围。
+
+**本仓库未为整套模板授予开源许可。** 仓库访问权限仅用于获授权的协作。公开、转发或另行许可前，应向相关权利人确认范围。下列第三方许可各自适用于相应作品。`LICENSES/` 中的文件不改变本项目其他内容的权利归属。
+
+## 版式来源
+
+本版沿用本项目 v2 的 `lamda-bbo.sty`、英文样稿、TikZ 绘图和模拟脚本，调整了页眉、署名、PDF 元数据及致谢。样稿署名是占位符，不能据此认定模板作者或权利人。
+
+| 参考资料 | 核实到的出处 | 参考范围 |
+| --- | --- | --- |
+| 用户提供的 `blue.pdf` | PDF 的作者字段为空，首页代码链接为 [Dodojordi/paper-templeta-arxiv](https://github.com/Dodojordi/paper-templeta-arxiv)（保留原拼写）。核对时该地址返回 404。[Dodojordi](https://github.com/Dodojordi) 的 GitHub 资料显示 Yizhuo Li，仅凭此链接无法确认该 PDF 或源模板的原作者及许可。 | 参照三页样稿的版心尺寸、标题双线、摘要框和图表编排。仓库不含原 PDF、截图、源模板、原图或 ByteSans 字体。 |
+| [Seed1.5-VL Technical Report，arXiv:2505.07062](https://arxiv.org/abs/2505.07062) | [ByteDance Seed 官方报告页](https://seed.bytedance.com/en/public_papers/seed1-5-vl-technical-report) 署名 Seed Multimodal Team，arXiv 列出 Dong Guo、Faming Wu、Feida Zhu 等作者。[项目仓库](https://github.com/ByteDance-Seed/Seed1.5-VL) | 参考首页页眉和标题层次。 |
+| [HyperAgents，arXiv:2603.19461](https://arxiv.org/abs/2603.19461) | Jenny Zhang、Bingchen Zhao、Wannan Yang、Jakob Foerster、Jeff Clune、Minqi Jiang、Sam Devlin、Tatiana Shavrina。[项目仓库](https://github.com/facebookresearch/HyperAgents) | 参考摘要下方集中展示资源链接的方式。 |
+
+以上三项用于观察版式。发布文件未收录这些作品的论文正文、代码、数据、图形、字体文件或编译件。引用项目链接方便溯源，不表示相关团队认可本模板或授权使用其品牌。
+
+## 标识与机构名称
+
+- **南京大学校标**　早期样稿的盾形图案由 [NJUVisual](https://github.com/nju-lug/NJUVisual) 的 `\njuemblem{!}{32mm}` 导出。该[宏包](https://ctan.org/pkg/njuvisual) 版权归 Nanjing University Linux User Group（2021–2022），维护者为 Yu Xiong，采用 LPPL 1.3c 或更高版本。宏包许可不能替代校标使用授权。请查阅[南京大学校标说明](https://www.nju.edu.cn/ndgk/ndbs/ndxb.htm)。
+- **LAMDA-BBO 组标**　早期样稿的图片与 [LAMDA-BBO GitHub 组织](https://github.com/lamda-bbo) 的[公开头像](https://avatars.githubusercontent.com/u/114651287?v=4) 一致。未核实设计者及独立的图片再分发许可。
+- **发布范围**　以上两项图形均未随源码或预览发布，也未打包 NJUVisual。默认页眉以普通文字显示项目名。样稿中的机构链接仅指向相关主页。获得许可后可按 [README](README.md) 在本地配置标识。
+
+## 样稿、图表和文献
+
+`figures/overview.tex` 和 `lamda-bbo.sty` 中的资源图标由项目内的 TikZ 路径绘制。`scripts/make_figures.py` 用 Python 标准库生成模拟查询，用 Matplotlib 生成 `figures/success.pdf`、`figures/timing.pdf` 及两份 `*-rows.tex` 数据行。没有使用外部数据集或论文插图。图表只说明排版和随机搜索的简化模型。
+
+`references.bib` 收录两条研究背景文献的书目信息。样稿数值均由示例公式或模拟得到，未转录下列论文的实验结果。
+
+- James Bergstra、Yoshua Bengio，[Random Search for Hyper-Parameter Optimization](https://www.jmlr.org/papers/v13/bergstra12a.html)，JMLR 13(10)，2012。
+- Jasper Snoek、Hugo Larochelle、Ryan P. Adams，[Practical Bayesian Optimization of Machine Learning Algorithms](https://proceedings.neurips.cc/paper/2012/hash/05311655a15b75fab86956663e1819cd-Abstract.html)，NeurIPS 25，2012。
+
+## PDF 中实际嵌入的字体
+
+`preview.pdf` 及统计图按需嵌入字体子集。仓库未单独提供可安装字体。请保留与这些 PDF 对应的字体声明和许可文本。
+
+| 字体与位置 | 作者及来源 | 许可文件 |
+| --- | --- | --- |
+| Montserrat Medium / Bold，标题与无衬线文字 | Julieta Ulanovsky 设计，[The Montserrat Project Authors](https://github.com/JulietaUla/Montserrat)。[TeX 包](https://ctan.org/pkg/montserrat) 1.03 的支持文件由 Michael Sharpe 编写（2017–2019，LPPL 1.3 或更高版本）。 | 字体使用 [SIL OFL 1.1](LICENSES/Montserrat-OFL.txt)。 |
+| Latin Modern，正文、公式和等宽文字 | [Bogusław Jackowski、Janusz M. Nowacki](https://ctan.org/pkg/lm)（2003–2021），基于 Donald E. Knuth 的 Computer Modern。 | [GUST Font License 1.0](LICENSES/Latin-Modern-GUST.txt)，其中引用 [LPPL 1.3c](LICENSES/LPPL-1.3c.txt) 或更高版本。 |
+| DejaVu Sans Regular / Bold，两份统计图及预览中的相应图形 | [DejaVu 项目](https://github.com/dejavu-fonts/dejavu-fonts)，使用 Matplotlib 3.10.0 附带版本。原字形含 Bitstream Vera（© 2003 Bitstream, Inc.）及 Arev（© 2006 Tavmjong Bah）来源。 | [Matplotlib 随附的 DejaVu 声明与许可](LICENSES/DejaVu.txt)，含 Bitstream Vera 和 Arev 条款及 DejaVu 修改声明。 |
+
+## 编译和重建依赖
+
+下列软件由本地环境或编译服务提供，仓库未打包其程序、宏包和源代码。以下按 TeX Live 2026 的包目录和文件声明归类，具体版本及传递依赖的条款以各软件随附说明为准。
+
+- [LaTeX](https://www.latex-project.org/lppl/) 的 `article`、`inputenc`、`fontenc`，以及 `geometry`、`microtype`、`amsmath`、`amsthm`、`graphicx`、`booktabs`、`tabularx`、`xcolor`、`colortbl`、`etoolbox`、`caption`、`subcaption`、`tcolorbox`、`hyperref`、`cleveref`、[natbib 和 plainnat](https://ctan.org/pkg/natbib) 等使用不同版本的 LPPL。可在 [CTAN](https://ctan.org/) 按包名查阅。
+- `amssymb.sty` 来自美国数学学会的 [AMSFonts](https://ctan.org/pkg/amsfonts)。该样式文件的文件头允许原样复制，修改后分发须更名。AMS 字体本身采用 OFL。
+- [PGF/TikZ](https://ctan.org/pkg/pgf) 由 Till Tantau 发起，代码按 LPPL 或 GPL 条款提供。[enumitem](https://ctan.org/pkg/enumitem) 和 [titlesec](https://ctan.org/pkg/titlesec) 由 Javier Bezos 编写，采用 MIT 许可。
+- [pdfTeX](https://ctan.org/pkg/pdftex)、[BibTeX](https://ctan.org/pkg/bibtex) 和 [latexmk](https://ctan.org/pkg/latexmk) 的 CTAN 许可分类分别为 GPL、Knuth License 和 GPL v2。
+- 重建图表需要 [Python](https://docs.python.org/3/license.html)（PSF License 等）和 [Matplotlib](https://matplotlib.org/3.10.0/project/license.html)（由 John Hunter 发起，Matplotlib 开发团队维护，使用基于 PSF 许可的 Matplotlib 许可）。

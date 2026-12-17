@@ -1,0 +1,132 @@
+% LAMDA-BBO single-column manuscript layout. Use with article, 10pt.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lamda-bbo}[2026/12/17 v2.1 LAMDA-BBO manuscript]
+\RequirePackage[a4paper,hmargin=25mm,top=27.5mm,bottom=24.5mm,footskip=10mm]{geometry}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[scaled=.92,medium,bold]{montserrat}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{graphicx,booktabs,tabularx}
+\RequirePackage[table]{xcolor}
+\RequirePackage{enumitem,titlesec,etoolbox}
+\RequirePackage{tikz,tcolorbox}
+\RequirePackage{caption,subcaption}
+\RequirePackage[round,authoryear]{natbib}
+\RequirePackage{hyperref}
+\RequirePackage[capitalise,nameinlink,noabbrev]{cleveref}
+
+% Theme and metadata.
+\definecolor{BBOHeading}{HTML}{562695}
+\definecolor{BBOAccent}{HTML}{7538C3}
+\definecolor{BBOTint}{HTML}{F5F1FA}
+\definecolor{BBOInk}{HTML}{201D25}
+\colorlet{BBORule}{BBOAccent!50!white}
+\hypersetup{colorlinks=true,linkcolor=BBOAccent,citecolor=BBOAccent,
+  urlcolor=BBOAccent,bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\urlstyle{same}
+\AtBeginDocument{\color{BBOInk}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{10pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 1pt minus 1pt}
+\setlist{nosep,leftmargin=*,labelsep=.55em}
+\setlist[itemize,1]{label=$\bullet$}
+\setlength{\bibhang}{1em}
+\setlength{\bibsep}{6pt}
+\renewcommand{\bibfont}{\small}
+\setcitestyle{aysep={,},citesep={;}}
+\newcommand{\BBOsectionfont}{\normalfont\sffamily\bfseries\color{BBOHeading}}
+\titleformat{\section}{\BBOsectionfont\large}{\thesection}{.95em}{}
+\titleformat{\subsection}{\BBOsectionfont\fontsize{11}{13}\selectfont}{\thesubsection}{.9em}{}
+\titleformat{\subsubsection}{\BBOsectionfont\normalsize}{\thesubsubsection}{.8em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 2pt}{1pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{1pt}
+\DeclareCaptionLabelSeparator{bbospace}{\hspace{.55em}}
+\captionsetup{font=small,labelfont={sf,bf},labelsep=bbospace,skip=8pt,
+  justification=justified,singlelinecheck=false}
+\captionsetup[subfigure]{font=small,labelfont={sf,bf},skip=5pt,
+  justification=centering,singlelinecheck=true}
+\captionsetup[table]{position=above,skip=6pt}
+\crefname{subfigure}{Figure}{Figures}
+\Crefname{subfigure}{Figure}{Figures}
+\crefname{equation}{Equation}{Equations}
+\Crefname{equation}{Equation}{Equations}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+% Expand the row file directly, preserving booktabs and row-color commands.
+\newcommand{\BBOrows}[1]{\@@input #1 }
+
+% Text by default. Use \BBOmarks{...} for authorized artwork or {} to hide.
+% Reserve the same vertical space as a 14 mm emblem.
+\newcommand{\BBO@marks}{%
+  \raisebox{2mm}[14mm][0pt]{\BBOsectionfont\Large LAMDA-BBO}}
+\newcommand{\BBO@affiliation}{}
+\newcommand{\BBO@contact}{}
+\newcommand{\BBO@resources}{}
+\newcommand{\BBOmarks}[1]{\renewcommand{\BBO@marks}{#1}}
+\newcommand{\BBOaffiliation}[1]{\renewcommand{\BBO@affiliation}{#1}}
+\newcommand{\BBOcontact}[1]{\renewcommand{\BBO@contact}{#1}}
+\newcommand{\BBOresources}[1]{\renewcommand{\BBO@resources}{#1}}
+\renewcommand{\maketitle}{%
+  \par\begingroup
+  \setlength{\parskip}{0pt}%
+  \ifx\BBO@marks\@empty\else
+    \vspace*{-18.7mm}%
+    \noindent\BBO@marks\par\vskip 8pt
+  \fi
+  {\color{BBOAccent}\hrule height .5pt}%
+  \vskip 17pt
+  {\centering\BBOsectionfont\fontsize{17}{20}\selectfont\@title\par}%
+  \vskip 15pt
+  {\color{BBOAccent}\hrule height .5pt}%
+  \vskip 18pt
+  {\centering\sffamily\bfseries\let\and\qquad\@author\par}%
+  \ifx\BBO@affiliation\@empty\else
+    \vskip 8pt{\centering\sffamily\BBO@affiliation\par}%
+  \fi
+  \ifx\BBO@contact\@empty\else
+    \vskip 8pt{\centering\BBO@contact\par}%
+  \fi
+  \@thanks
+  \endgroup\par
+}
+% Compact vector icons for resource links. The first argument of \BBOlink
+% can also contain a custom icon or be left empty.
+\newcommand{\BBO@icon}[1]{\tikz[baseline=-1.5pt,x=1pt,y=1pt,
+  draw=BBOAccent,line width=.75pt,line cap=round,line join=round]{#1}}
+\newcommand{\BBOcode}{\BBO@icon{%
+  \draw (3,2)--(.5,4.5)--(3,7) (7.5,2)--(10,4.5)--(7.5,7) (4.5,.7)--(6,8.3);}}
+\newcommand{\BBOgroup}{\BBO@icon{%
+  \draw (3.5,6.5) circle (1.8) (7.8,6.1) circle (1.45);
+  \draw (.2,.8) arc (180:0:3.3) (6.6,3.2) arc (113:0:2.5);}}
+\newcommand{\BBOuniversity}{\BBO@icon{%
+  \draw (.5,6.2)--(5,8.7)--(9.5,6.2)--cycle (.5,.6)--(9.5,.6);
+  \foreach \x in {2,5,8}{\draw (\x,5)--(\x,1.9);}}}
+\newcommand{\BBOlink}[3]{\mbox{\href{#2}{\ifstrempty{#1}{}{#1\hspace{.35em}}#3}}}
+\renewenvironment{abstract}{%
+  \begin{tcolorbox}[colback=BBOTint,colframe=BBOTint,coltext=BBOInk,boxrule=0pt,arc=10pt,
+    boxsep=0pt,left=9mm,right=9mm,top=20pt,bottom=20pt,
+    before skip=18pt,after skip=0pt]
+  {\centering\BBOsectionfont\large\abstractname\par}\vskip 8pt
+  \setlength{\parskip}{0pt}\ignorespaces
+}{%
+  \par\ifx\BBO@resources\@empty\else
+    \vskip 8pt{\small\noindent\textsf{\textbf{Resources:}}\enspace\BBO@resources\par}%
+  \fi
+  \end{tcolorbox}%
+}
+\newtcolorbox{takeaway}[1][Key takeaway]{%
+  title={#1},fonttitle=\sffamily\bfseries,coltitle=BBOHeading,coltext=BBOInk,
+  colframe=BBORule,colback=BBOTint,colbacktitle=BBOTint,
+  boxrule=.45pt,arc=6pt,boxsep=0pt,left=5mm,right=5mm,
+  toptitle=3pt,bottomtitle=3pt,top=7pt,bottom=7pt,
+  before skip=14pt,after skip=2pt}
+\endinput

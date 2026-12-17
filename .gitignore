@@ -1,0 +1,23 @@
+# Keep local artwork and build products out of the release.
+/assets/
+/main.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+*.lof
+*.lot
+*.dvi
+*.xdv
+*.bcf
+*.run.xml
+*.zip
+.DS_Store
+.venv/
+__pycache__/
+.env
